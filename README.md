@@ -1,18 +1,61 @@
-# Backup Automation Script
+# backup-automation-script
 
-Creates compressed backups of configured paths and supports remote/S3 sync stubs.
+A Bash backup wrapper that creates timestamped tar.gz archives from configured include paths and optionally announces configured remote or S3 targets.
 
-## Features
-- Cron-friendly command line usage
-- Timestamped archives
-- Remote target and S3-compatible config placeholders
-- Dry-run by default
+## Key features
 
-## Usage
+- Reads settings from an env file
+- Creates timestamped archive names
+- Supports dry runs
+- Can surface configured remote sync or S3 destination values
+
+## Project structure
+
+- `backup.sh` — Main backup script
+- `README.md` — Project documentation
+
+## Requirements
+
+- Bash
+- tar
+- Sufficient disk space in the backup directory
+
+## Setup
+
 ```bash
-cp backup.env.example backup.env
-./backup.sh ./backup.env
+git clone https://github.com/biprajit007/backup-automation-script.git
+cd backup-automation-script
+chmod +x backup.sh
 ```
 
-## Disclaimer
-Backups can consume disk space and may include sensitive data. Review include paths and storage targets.
+## Usage
+
+### backup.env
+
+```ini
+BACKUP_DIR=./backups
+INCLUDE_PATHS="./data ./configs"
+REMOTE_TARGET=
+S3_ENDPOINT=
+DRY_RUN=true
+```
+
+### Run a backup
+
+```bash
+./backup.sh backup.env
+```
+
+## Notes
+
+- The current implementation creates local archives only.
+- REMOTE_TARGET and S3_ENDPOINT are informational at the moment; no sync/upload is executed.
+
+## Safety notes
+
+- Test with DRY_RUN=true first, especially when backing up large trees or mounted volumes.
+
+## Limitations / next improvements
+
+- No exclude patterns, rotation policy, encryption, or upload implementation
+- INCLUDE_PATHS is expanded by the shell, so quote carefully in your env file
